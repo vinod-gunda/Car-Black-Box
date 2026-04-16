@@ -365,17 +365,59 @@ void set_time()
         // Increment values
         if(key == SW1)
         {
-            if(field == 1) { secs = (secs + 1) % 60; }
-            else if(field == 2) { mins = (mins + 1) % 60; }
-            else if(field == 3) { hours = (hours + 1) % 24; }
+            if(field == 1)
+            {
+                secs++;
+                if(secs == 60)
+                {
+                    secs = 0;
+                }
+            }
+            else if(field == 2)
+            {
+                mins++;
+                if(mins == 60)
+                {
+                    mins = 0;
+                }
+            }
+            else if(field == 3)
+            {
+                hours++;
+                if(hours == 24)
+                {
+                    hours = 0;
+                }
+            }
         }
 
         // Decrement values
         else if(key == SW2)
         {
-            if(field == 1) { secs = (secs == 0) ? 59 : secs - 1; }
-            else if(field == 2) { mins = (mins == 0) ? 59 : mins - 1; }
-            else if(field == 3) { hours = (hours == 0) ? 23 : hours - 1; }
+            if(field == 1)
+            {
+                secs--;
+                if(secs == 255)
+                {
+                    secs = 59;
+                }
+            }
+            else if(field == 2)
+            {
+                mins--;
+                if(mins == 255)
+                {
+                    mins = 59;
+                }
+            }
+            else if(field == 3)
+            {
+                hours--;
+                if(hours == 255)
+                {
+                    hours = 23;
+                }
+            }
         }
 
         // Switch field
